@@ -44,3 +44,238 @@ P(X=1, Y=1) &= P(X=1)P(Y=1) \\
 \end{align}$
 
 Therefore, X and Y are not independent.
+
+## Part B
+
+### B1
+
+$P(F, H, A, S, D) = P(F)P(H)P(A | F, H)P(S | F)P(D | A)$
+
+$\begin{align}
+P(F=1, H=0, A=1, S=1, D=0) &= P(F=1)P(H=0)P(A=1 | F=1, H=0)P(S=1 | F=1)P(D=0 | A=1) \\
+&= (0.20)(1 - 0.30)(0.80)(0.75)(1 - 0.85) \\
+&= (0.20)(0.70)(0.80)(0.75)(0.15) \\
+&= 0.0126
+\end{align}$
+
+### B2
+
+$\begin{align}
+P(A=1) &= \sum_{F, H, S, D} P(F, H, A=1, S, D)
+\end{align}$
+
+Both $S$ and $D$ have normalized conditional probability tables. Therefore:
+
+$\begin{align}
+\sum_S P(S | F) = 1
+\end{align}$
+
+$\begin{align}
+\sum_D P(D | A=1) = 1
+\end{align}$
+
+Leaving:
+
+$\begin{align}
+P(A=1) &= \sum_{F, H} P(F)P(H)P(A=1 | F, H) \\
+&= (1 - 0.20)(1 - 0.30)(0.05) + (1 - 0.20)(0.30)(0.40) + (0.20)(1 - 0.30)(0.80) + (0.20)(0.30)(0.95) \\
+&= (0.80)(0.70)(0.05) + (0.80)(0.30)(0.40) + (0.20)(0.70)(0.80) + (0.20)(0.30)(0.95) \\
+&= 0.028 + 0.096 + 0.112 + 0.057 \\
+&= 0.293
+\end{align}$
+
+### B3
+
+$\begin{align}
+P(F=1 | A=1, S=1) &= \frac{P(F=1, A=1, S=1)}{P(A=1, S=1)} \\
+&= \frac{P(F=1)P(S=1 | F=1) \times \sum_H P(H)P(A=1 | F=1, H)}{P(F=0, A=1, S=1) + P(F=1, A=1, S=1)} \\
+&= \frac{(0.20)(0.75)[(0.70)(0.80) + (0.30)(0.95)]}{[(0.80)(0.10)([0.70][0.05] + [0.30][0.40])] + P(F=1, A=1, S=1)} \\
+&= \frac{(0.15)(0.845)}{[(0.08)(0.155)] + P(F=1, A=1, S=1)} \\
+&= \frac{0.12675}{0.0124 + 0.12675} \\
+&= \frac{0.12675}{0.13915} \\
+&\approx 0.9109
+\end{align}$
+
+### B4
+
+**Initial factors after restricting the evidence $S=1$:**
+
+$\begin{aligned}
+\phi_F(F) &= P(F) \\
+\phi_H(H) &= P(H) \\
+\phi_A(F,H,A) &= P(A\mid F,H) \\
+\phi_S(F) &= P(S=1\mid F) \\
+\phi_D(A,D) &= P(D\mid A)
+\end{aligned}$
+
+**Eliminate H**
+
+Multiply $\phi_H(H)$ and $\phi_A(F,H,A)$.
+
+- Temporary product scope: $(F,H,A)$
+- Variable summed out: $H$
+- Resulting factor scope: $(F,A)$
+
+$\begin{aligned}
+g(F,A) &= \sum_H P(H)P(A\mid F,H)
+\end{aligned}$
+
+$\begin{aligned}
+g(0,0) &= (0.70)(0.95)+(0.30)(0.60)=0.845 \\
+g(0,1) &= (0.70)(0.05)+(0.30)(0.40)=0.155 \\
+g(1,0) &= (0.70)(0.20)+(0.30)(0.05)=0.155 \\
+g(1,1) &= (0.70)(0.80)+(0.30)(0.95)=0.845
+\end{aligned}$
+
+**Eliminate F**
+
+Multiply $\phi_F(F)$, $\phi_S(F)$, and $g(F,A)$.
+
+- Temporary product scope: $(F,A)$
+- Variable summed out: $F$
+- Resulting factor scope: $(A)$
+
+$\begin{aligned}
+h(A) &= \sum_F P(F)P(S=1\mid F)g(F,A)
+\end{aligned}$
+
+$\begin{aligned}
+h(0) &= (0.80)(0.10)(0.845)+(0.20)(0.75)(0.155) \\
+&= 0.0676+0.02325 \\
+&= 0.09085 \\
+h(1) &= (0.80)(0.10)(0.155)+(0.20)(0.75)(0.845) \\
+&= 0.0124+0.12675 \\
+&= 0.13915
+\end{aligned}$
+
+**Eliminate A**
+
+Multiply $h(A)$ and $\phi_D(A,D)$.
+
+- Temporary product scope: $(A,D)$
+- Variable summed out: $A$
+- Resulting factor scope: $(D)$
+
+$\begin{aligned}
+q(D) &= \sum_A h(A)P(D\mid A)
+\end{aligned}$
+
+$\begin{aligned}
+q(0) &= (0.09085)(0.95)+(0.13915)(0.15) \\
+&= 0.0863075+0.0208725 \\
+&= 0.10718 \\
+q(1) &= (0.09085)(0.05)+(0.13915)(0.85) \\
+&= 0.0045425+0.1182775 \\
+&= 0.12282
+\end{aligned}$
+
+**Normalize the final entries**
+
+$\begin{aligned}
+Z &= q(0)+q(1) \\
+&= 0.10718+0.12282 \\
+&= 0.23
+\end{aligned}$
+
+$\begin{aligned}
+P(D=0\mid S=1) &= \frac{0.10718}{0.23}=0.466 \\
+P(D=1\mid S=1) &= \frac{0.12282}{0.23}=0.534
+\end{aligned}$
+
+Therefore:
+
+$P(D\mid S=1)=
+\begin{cases}
+P(D=0\mid S=1)=0.466 \\
+P(D=1\mid S=1)=0.534
+\end{cases}$
+
+**Compare elimination orders**
+
+For a dense binary table with $n$ variables, the number of entries is $2^n$. The temporary scope includes the variable
+being eliminated.
+
+**Order H, F, A:**
+
+| Elimination | Temporary product scope | Number of entries |
+|-------------|-------------------------|------------------:|
+| H           | $(F,H,A)$               |           $2^3=8$ |
+| F           | $(F,A)$                 |           $2^2=4$ |
+| A           | $(A,D)$                 |           $2^2=4$ |
+
+Largest temporary scope: $(F,H,A)$, with 8 entries.
+
+**Order A, F, H:**
+
+| Elimination | Temporary product scope | Number of entries |
+|-------------|-------------------------|------------------:|
+| A           | $(F,H,A,D)$             |          $2^4=16$ |
+| F           | $(F,H,D)$               |           $2^3=8$ |
+| H           | $(H,D)$                 |           $2^2=4$ |
+
+Largest temporary scope: $(F,H,A,D)$, with 16 entries.
+
+Therefore, the order H, F, A is more memory-efficient because its largest temporary product contains 8 entries, compared
+with 16 entries for the order A, F, H.
+
+### B5
+
+$\begin{aligned}
+P(H=1 | A=1) &= \frac{P(H=1,A=1)}{P(A=1)} \\
+&= \frac{\sum_F P(F)P(H=1)P(A=1 | F,H=1)}{0.293} \\
+&= \frac{(0.80)(0.30)(0.40)+(0.20)(0.30)(0.95)}{0.293} \\
+&= \frac{0.096+0.057}{0.293} \\
+&= \frac{0.153}{0.293} \\
+&\approx 0.5222
+\end{aligned}$
+
+$\begin{aligned}
+P(H=1 | A=1,F=1) &= \frac{P(H=1,A=1,F=1)}{P(A=1,F=1)} \\
+&= \frac{P(F=1)P(H=1)P(A=1 | F=1,H=1)}{P(F=1)P(H=0)P(A=1 | F=1,H=0) + P(F=1)P(H=1)P(A=1 | F=1,H=1)} \\
+&= \frac{(0.20)(0.30)(0.95)}{(0.20)(0.70)(0.80)+(0.20)(0.30)(0.95)} \\
+&= \frac{0.057}{0.112+0.057} \\
+&= \frac{0.057}{0.169} \\
+&\approx 0.3373
+\end{aligned}$
+
+The probability of $H=1$ decreases from approximately $0.5222$ to $0.3373$ when $F=1$ is also observed. This is an
+example of explaining away: since both $F$ and $H$ influence the common effect $A$, observing $F=1$ provides another
+explanation for the alert and makes $H=1$ less likely.
+
+Before observing $A$, $F$ and $H$ are independent because they are independent roots in the graph:
+
+$\begin{aligned}
+P(F=1,H=1) &= P(F=1)P(H=1) \\
+0.06 &= (0.20)(0.30) \\
+0.06 &= 0.06
+\end{aligned}$
+
+After observing $A=1$, they are no longer independent because:
+
+$\begin{aligned}
+P(H=1 | A=1,F=1) &\neq P(H=1 | A=1) \\
+0.3373 &\neq 0.5222
+\end{aligned}$
+
+Therefore, $F$ and $H$ are independent before observing $A$, but become dependent after conditioning on $A=1$.
+
+### B6
+
+One plausible modification would be to add an edge from $H$ to $S$. This would mean that whether a patient seeks
+follow-up could influence whether their symptoms are observed or recorded.
+
+In the original graph, $S$ depends only on $F$. Adding this edge would change the conditional probability table
+to $P(S | F,H)$ instead of $P(S | F)$.
+
+This could affect the probabilities produced by the network because the model would now account for differences in
+symptom reporting between patients who seek follow-up and those who do not. For example, patients who seek follow-up may
+be more likely to have their symptoms identified and recorded. As a result, observing $S=1$ could provide different
+evidence about $F$, depending on the value of $H$.
+
+In practice, an inaccurate graph could produce misleading probability estimates. If the model underestimates the effect
+of follow-up on symptom reporting, it could overestimate or underestimate the probability of an underlying condition.
+This could lead to unnecessary medical attention for some patients or cause patients who need attention to be
+overlooked.
+
+Therefore, the structure of the Bayesian network is important because incorrect dependencies can affect its probability
+estimates and potentially lead to inappropriate medical decisions.
