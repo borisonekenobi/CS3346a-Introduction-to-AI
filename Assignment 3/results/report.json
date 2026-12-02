@@ -1,0 +1,90 @@
+{
+  "experiment": "A3 synthetic support triage",
+  "provenance": "Fixed hand-authored teaching data; not real support messages",
+  "seed": null,
+  "dependencies": "Python 3.10+ standard library only",
+  "alpha": 1.0,
+  "priors": [
+    0.6666666666666666,
+    0.3333333333333333
+  ],
+  "p_one": [
+    [
+      0.3,
+      0.2,
+      0.2
+    ],
+    [
+      0.8333333333333334,
+      0.6666666666666666,
+      0.6666666666666666
+    ]
+  ],
+  "validation": [
+    {
+      "threshold": 0.15,
+      "TP": 4,
+      "FP": 4,
+      "TN": 3,
+      "FN": 0,
+      "n": 11,
+      "accuracy": 0.6363636363636364,
+      "precision": 0.5,
+      "recall": 1.0,
+      "total_cost": 4,
+      "mean_cost": 0.36363636363636365
+    },
+    {
+      "threshold": 0.5,
+      "TP": 3,
+      "FP": 1,
+      "TN": 6,
+      "FN": 1,
+      "n": 11,
+      "accuracy": 0.8181818181818182,
+      "precision": 0.75,
+      "recall": 0.75,
+      "total_cost": 5,
+      "mean_cost": 0.45454545454545453
+    },
+    {
+      "threshold": 0.75,
+      "TP": 1,
+      "FP": 0,
+      "TN": 7,
+      "FN": 3,
+      "n": 11,
+      "accuracy": 0.7272727272727273,
+      "precision": 1.0,
+      "recall": 0.25,
+      "total_cost": 12,
+      "mean_cost": 1.0909090909090908
+    }
+  ],
+  "selected_threshold": 0.15,
+  "test": {
+    "TP": 4,
+    "FP": 3,
+    "TN": 4,
+    "FN": 1,
+    "n": 12,
+    "accuracy": 0.6666666666666666,
+    "precision": 0.5714285714285714,
+    "recall": 0.8,
+    "total_cost": 7,
+    "mean_cost": 0.5833333333333334
+  },
+  "test_routine_only_baseline": {
+    "TP": 0,
+    "FP": 0,
+    "TN": 7,
+    "FN": 5,
+    "n": 12,
+    "accuracy": 0.5833333333333334,
+    "precision": 0.0,
+    "recall": 0.0,
+    "total_cost": 20,
+    "mean_cost": 1.6666666666666667
+  },
+  "limitation": "Tiny synthetic sample; no real-world or calibration guarantee"
+}

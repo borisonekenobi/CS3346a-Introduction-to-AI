@@ -1,0 +1,90 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>A3 report</title><style>body{font:18px/1.6 system-ui;max-width:900px;margin:40px auto;padding:20px}th,td{padding:9px 18px;text-align:left;border-bottom:1px solid #ddd}pre{background:#f4f3f6;padding:18px;white-space:pre-wrap}</style><h1>Synthetic support triage</h1><p>Measured on the supplied teaching data. Smaller validation cost is better. This is not a real-world benchmark.</p><table><tr><th>Threshold</th><th>Accuracy</th><th>Cost</th><th>Cost bar</th></tr><tr><td>0.15</td><td>0.636</td><td>4</td><td><div style="width:72px;height:18px;background:#4f2d7f"></div></td></tr><tr><td>0.50</td><td>0.818</td><td>5</td><td><div style="width:90px;height:18px;background:#4f2d7f"></div></td></tr><tr><td>0.75</td><td>0.727</td><td>12</td><td><div style="width:216px;height:18px;background:#4f2d7f"></div></td></tr></table><h2>Experiment record</h2><pre>{
+  &quot;experiment&quot;: &quot;A3 synthetic support triage&quot;,
+  &quot;provenance&quot;: &quot;Fixed hand-authored teaching data; not real support messages&quot;,
+  &quot;seed&quot;: null,
+  &quot;dependencies&quot;: &quot;Python 3.10+ standard library only&quot;,
+  &quot;alpha&quot;: 1.0,
+  &quot;priors&quot;: [
+    0.6666666666666666,
+    0.3333333333333333
+  ],
+  &quot;p_one&quot;: [
+    [
+      0.3,
+      0.2,
+      0.2
+    ],
+    [
+      0.8333333333333334,
+      0.6666666666666666,
+      0.6666666666666666
+    ]
+  ],
+  &quot;validation&quot;: [
+    {
+      &quot;threshold&quot;: 0.15,
+      &quot;TP&quot;: 4,
+      &quot;FP&quot;: 4,
+      &quot;TN&quot;: 3,
+      &quot;FN&quot;: 0,
+      &quot;n&quot;: 11,
+      &quot;accuracy&quot;: 0.6363636363636364,
+      &quot;precision&quot;: 0.5,
+      &quot;recall&quot;: 1.0,
+      &quot;total_cost&quot;: 4,
+      &quot;mean_cost&quot;: 0.36363636363636365
+    },
+    {
+      &quot;threshold&quot;: 0.5,
+      &quot;TP&quot;: 3,
+      &quot;FP&quot;: 1,
+      &quot;TN&quot;: 6,
+      &quot;FN&quot;: 1,
+      &quot;n&quot;: 11,
+      &quot;accuracy&quot;: 0.8181818181818182,
+      &quot;precision&quot;: 0.75,
+      &quot;recall&quot;: 0.75,
+      &quot;total_cost&quot;: 5,
+      &quot;mean_cost&quot;: 0.45454545454545453
+    },
+    {
+      &quot;threshold&quot;: 0.75,
+      &quot;TP&quot;: 1,
+      &quot;FP&quot;: 0,
+      &quot;TN&quot;: 7,
+      &quot;FN&quot;: 3,
+      &quot;n&quot;: 11,
+      &quot;accuracy&quot;: 0.7272727272727273,
+      &quot;precision&quot;: 1.0,
+      &quot;recall&quot;: 0.25,
+      &quot;total_cost&quot;: 12,
+      &quot;mean_cost&quot;: 1.0909090909090908
+    }
+  ],
+  &quot;selected_threshold&quot;: 0.15,
+  &quot;test&quot;: {
+    &quot;TP&quot;: 4,
+    &quot;FP&quot;: 3,
+    &quot;TN&quot;: 4,
+    &quot;FN&quot;: 1,
+    &quot;n&quot;: 12,
+    &quot;accuracy&quot;: 0.6666666666666666,
+    &quot;precision&quot;: 0.5714285714285714,
+    &quot;recall&quot;: 0.8,
+    &quot;total_cost&quot;: 7,
+    &quot;mean_cost&quot;: 0.5833333333333334
+  },
+  &quot;test_routine_only_baseline&quot;: {
+    &quot;TP&quot;: 0,
+    &quot;FP&quot;: 0,
+    &quot;TN&quot;: 7,
+    &quot;FN&quot;: 5,
+    &quot;n&quot;: 12,
+    &quot;accuracy&quot;: 0.5833333333333334,
+    &quot;precision&quot;: 0.0,
+    &quot;recall&quot;: 0.0,
+    &quot;total_cost&quot;: 20,
+    &quot;mean_cost&quot;: 1.6666666666666667
+  },
+  &quot;limitation&quot;: &quot;Tiny synthetic sample; no real-world or calibration guarantee&quot;
+}</pre></html>
