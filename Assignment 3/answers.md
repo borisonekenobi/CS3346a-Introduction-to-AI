@@ -279,3 +279,107 @@ overlooked.
 
 Therefore, the structure of the Bayesian network is important because incorrect dependencies can affect its probability
 estimates and potentially lead to inappropriate medical decisions.
+
+## Part C
+
+### C1
+
+$\begin{align}
+Score(A) &= (1)(2) + (-1)(-1) + (0)(1) \\
+&= 3
+\end{align}$
+
+$\begin{align}
+Score(B) &= (0)(2) + (1)(-1) + (-1)(1) \\
+&= -2
+\end{align}$
+
+$\begin{align}
+Score(C) &= (-1)(2) + (0)(-1) + (1)(1) \\
+&= -1
+\end{align}$
+
+The highest score is for class A, so the prediction is A. Since the true class is B, an update is required.
+
+$\begin{align}
+w_A' &= w_A - x \\
+&= (1, -1, 0) - (2, -1, 1) \\
+&= (-1, 0, -1)
+\end{align}$
+
+$\begin{align}
+w_B' &= w_B + x \\
+&= (0, 1, -1) + (2, -1, 1) \\
+&= (2, 0, 0)
+\end{align}$
+
+$w_C' = (-1, 0, 1)$
+
+### C2
+
+$\begin{align}
+Score(A) &= (-1)(1) + (0)(2) + (-1)(1) \\
+&= -2
+\end{align}$
+
+$\begin{align}
+Score(B) &= (2)(1) + (0)(2) + (0)(1) \\
+&= 2
+\end{align}$
+
+$\begin{align}
+Score(C) &= (-1)(1) + (0)(2) + (1)(1) \\
+&= 0
+\end{align}$
+
+The highest score is for class B, so the prediction is B. Since the true class is C, an update is required.
+
+$w_A' = (-1,0,-1)$
+
+$\begin{align}
+w_B' &= w_B - x \\
+&= (2, 0, 0) - (1, 2, 1) \\
+&= (1, -2, -1)
+\end{align}$
+
+$\begin{align}
+w_C' &= w_C + x \\
+&= (-1, 0, 1) + (1, 2, 1) \\
+&= (0, 2, 2)
+\end{align}$
+
+### C3
+
+$\begin{align}
+Score(A) &= (-1)(3) + (0)(0) + (-1)(1) \\
+&= -4
+\end{align}$
+
+$\begin{align}
+Score(B) &= (1)(3) + (-2)(0) + (-1)(1) \\
+&= 2
+\end{align}$
+
+$\begin{align}
+Score(C) &= (0)(3) + (2)(0) + (2)(1) \\
+&= 2
+\end{align}$
+
+The highest score is tied for classes B and C, so the prediction is B. Since the true class is C, an update is required.
+
+$w_A' = (-1,0,-1)$
+
+$\begin{align}
+w_B' &= w_B - x \\
+&= (1, -2, -1) - (3, 0, 1) \\
+&= (-2, -2, -2)
+\end{align}$
+
+$\begin{align}
+w_C' &= w_C + x \\
+&= (0, 2, 2) + (3, 0, 1) \\
+&= (3, 2, 3)
+\end{align}$
+
+Although classes B and C are tied for the highest score, the tie-breaking rule selects B because it has priority over C.
+Since the predicted class B differs from the true class C, an update is required.
